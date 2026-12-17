@@ -18,14 +18,14 @@ locally in Surge and point the groups at them.
 | Group | Default | Purpose |
 | --- | --- | --- |
 | 🇨🇳 China | DIRECT | Return-to-China line |
-| 🌍 International | DIRECT | International line |
+| 🌍 Overseas | DIRECT | Overseas line |
 | 🏠 Domestic | DIRECT, 🇨🇳 China | Domestic domains (Loyalsoldier direct + China IPs) |
-| 🎬 Streaming | DIRECT, 🌍 International | International streaming |
-| 🤖 AI | DIRECT, 🌍 International | AI services |
-| 🐟 Fallback | DIRECT, 🌍 International | Everything else (`FINAL`) |
+| 🎬 Streaming | DIRECT, 🌍 Overseas | Overseas streaming |
+| 🤖 AI | DIRECT, 🌍 Overseas | AI services |
+| 🐟 Fallback | DIRECT, 🌍 Overseas | Everything else (`FINAL`) |
 
 Custom inline rule sets in `profile.conf`: CustomChina (Ximalaya, Douyin:
-`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`), CustomDirect, CustomInternational.
+`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`), CustomDirect, CustomOverseas.
 
 ## Rule sets
 
