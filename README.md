@@ -6,7 +6,7 @@ A Surge profile plus a rule set **you maintain yourself**: rules live in `rules/
 
 ```
 rules/remote/*              vendored third-party rule sets (Sukka / Loyalsoldier); see NOTICE.md and licenses
-profile.conf       profile template (__RULES_BASE__ is replaced at build time)
+profile.conf       profile (full rule URLs; importable directly, CI also builds dist/surge.conf)
 scripts/build.py            compiles rules -> dist/*.list, generates dist/surge.conf, index.html, SHA256SUMS, manifest.txt
 scripts/validate.py         validates the generated profile (sections, group references, FINAL, rule sets)
 .github/workflows/build.yml  on push to main: build + validate + publish to Pages
