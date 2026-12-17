@@ -24,8 +24,8 @@ locally in Surge and point the groups at them.
 | 🤖 AI | DIRECT, 🌍 International | AI services |
 | 🐟 Fallback | DIRECT, 🌍 International | Everything else (`FINAL`) |
 
-Custom inline rule sets in `profile.conf`: 自定义回国 (Ximalaya, Douyin:
-`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`), 自定义直连, 自定义国际.
+Custom inline rule sets in `profile.conf`: Custom China (Ximalaya, Douyin:
+`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`), Custom Direct, Custom International.
 
 ## Rule sets
 
