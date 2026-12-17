@@ -6,13 +6,14 @@
 ## Sukka's Ruleset (https://github.com/SukkaW/Surge, https://ruleset.skk.moe)
 - `reject.conf` / `reject-drop.conf` / `reject-no-drop.conf`
   / `reject-domainset.list` / `ai.conf` / `stream.conf` /
-  `ip-reject.conf` / `ip-stream.conf`
+  `ip-reject.conf` / `ip-stream.conf` / `apple-cdn.list`
+  / `apple-services.conf` / `ip-apple-services.conf`
   许可：AGPL-3.0（`ip-china.conf` 为 CC BY-SA 2.0）
 - 数据源与生成时间见各文件顶部注释（含 `$content-hash-v1$`）。
 - 若你分发基于这些规则的衍生作品，需遵守 AGPL-3.0 / CC BY-SA 的条款。
 
 ## Loyalsoldier / surge-rules (https://github.com/Loyalsoldier/surge-rules)
-- `direct-domainset.list`（release 分支 direct.txt）/ `apple-domainset.list`（apple.txt），DOMAIN-SET 格式
+- `direct-domainset.list`（release 分支 direct.txt），DOMAIN-SET 格式
   许可：GPL-3.0。
 
 ## 本仓库自建
