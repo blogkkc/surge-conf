@@ -18,6 +18,7 @@ SOURCES = {
     "ip-stream.conf": SUKKA + "ip/stream.conf",
     "ip-china.conf": SUKKA + "ip/china_ip.conf",
     "direct-domainset.list": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt",
+    "apple-domainset.list": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/apple.txt",
 }
 
 def main() -> int:

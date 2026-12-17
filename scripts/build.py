@@ -22,6 +22,7 @@ MANIFEST = [
     ("remote/reject-no-drop.conf",   "reject-no-drop.list",      "rules"),
     ("remote/ai.conf",               "ai.list",                  "rules"),
     ("remote/stream.conf",           "stream.list",              "rules"),
+    ("remote/apple-domainset.list",  "apple-domainset.list",     "domainset-plain"),
     ("remote/direct-domainset.list", "direct-domainset.list",    "domainset-plain"),
     ("remote/ip-reject.conf",        "ip-reject.list",           "rules"),
     ("remote/ip-stream.conf",        "ip-stream.list",           "rules"),

@@ -41,6 +41,7 @@ licenses.
 | `reject-no-drop.list` | 52 | Sukka | REJECT-NO-DROP |
 | `ai.list` | 61 | Sukka | 🤖 AI |
 | `stream.list` | 339 | Sukka | 🎬 Streaming |
+| `apple-domainset.list` | 165 | Loyalsoldier | 🌍 Overseas (DOMAIN-SET) |
 | `direct-domainset.list` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
 | `ip-reject.list` | 781 | Sukka | REJECT-DROP |
 | `ip-stream.list` | 20 | Sukka | 🎬 Streaming |
