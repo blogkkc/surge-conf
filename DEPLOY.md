@@ -40,7 +40,7 @@ After the first install it checks for updates about every 6 hours; update immedi
 
 The configuration has no subscription groups, so everything is direct. To use a proxy:
 
-- Manual nodes: add a line to `[Proxy]` in `profile.conf` (`name = protocol, host, port, params`), then change `🇨🇳 China` / `🌍 Overseas` to `select, <node>, DIRECT` (or add a smart group), then push main.
+- Manual nodes: add a line to `[Proxy]` in `profile.conf` (`name = protocol, host, port, params`), then change `🇨🇳 China` / `🎯 Overseas` to `select, <node>, DIRECT` (or add a smart group), then push main.
 - Subscription: add a group such as `📥 sub = select, DIRECT, policy-path=<url>, hidden=true` and reference it from the target group with `include-other-group="📥 sub"`.
 
 ## 7. Updating rules

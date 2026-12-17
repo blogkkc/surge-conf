@@ -18,11 +18,11 @@ locally in Surge and point the groups at them.
 | Group | Default | Purpose |
 | --- | --- | --- |
 | 🇨🇳 China | DIRECT | Return-to-China line |
-| 🌍 Overseas | DIRECT | Overseas line |
+| 🎯 Overseas | DIRECT | Overseas line |
 | 🏠 Domestic | DIRECT, 🇨🇳 China | Domestic domains (Loyalsoldier direct + China IPs) |
-| 🎬 Streaming | DIRECT, 🌍 Overseas | Overseas streaming |
-| 🤖 AI | DIRECT, 🌍 Overseas | AI services |
-| 🐟 Fallback | DIRECT, 🌍 Overseas | Everything else (`FINAL`) |
+| 🎬 Streaming | DIRECT, 🎯 Overseas | Overseas streaming |
+| 🤖 AI | DIRECT, 🎯 Overseas | AI services |
+| 🐟 Fallback | DIRECT, 🎯 Overseas | Everything else (`FINAL`) |
 
 Custom inline rule sets in `profile.conf`: CustomChina (Ximalaya, Douyin:
 `amemv.com`, `douyinvod.com`, `aweme.snssdk.com`), CustomDirect, CustomOverseas.
@@ -41,7 +41,7 @@ licenses.
 | `reject-no-drop.list` | 52 | Sukka | REJECT-NO-DROP |
 | `ai.list` | 61 | Sukka | 🤖 AI |
 | `stream.list` | 339 | Sukka | 🎬 Streaming |
-| `apple-domainset.list` | 165 | Loyalsoldier | 🌍 Overseas (DOMAIN-SET) |
+| `apple-domainset.list` | 165 | Loyalsoldier | 🎯 Overseas (DOMAIN-SET) |
 | `direct-domainset.list` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
 | `ip-reject.list` | 781 | Sukka | REJECT-DROP |
 | `ip-stream.list` | 20 | Sukka | 🎬 Streaming |
