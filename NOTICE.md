@@ -17,5 +17,5 @@
 
 ## 本仓库自建
 - `rules/domains/*` 与 `rules/rules/china-media.conf` 之外的手动条目：由本仓库维护。
-- `profile.template.conf` 的结构与注释：最初基于一份公开的 Surge 海外用户配置，
+- `profile.conf` 的结构与注释：最初基于一份公开的 Surge 海外用户配置，
   现已删除订阅组并改为自建规则集；文字与结构的归属请以原作者/该配置的来源为准。
