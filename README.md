@@ -1,59 +1,80 @@
-# Surge overseas configuration (self-hosted rule sets · GitHub Pages)
+# surge-conf
 
-A Surge profile plus a rule set **you maintain yourself**: rules live in `rules/`, CI compiles them into `.list` files and publishes them to Pages, and the profile references stable URLs — updating rules does not require editing the profile.
+Surge overseas / return-to-China configuration with self-hosted rule sets,
+published via GitHub Pages: <https://blogkkc.github.io/surge-conf/>
+
+## Import
+
+- **Managed profile (auto-updates every 6 hours):**
+  `https://blogkkc.github.io/surge-conf/surge.conf`
+- **Direct profile (no managed header, edit nodes locally):**
+  `https://raw.githubusercontent.com/blogkkc/surge-conf/main/profile.conf`
+
+No nodes are included. Every group defaults to `DIRECT`; add your own nodes
+locally in Surge and point the groups at them.
+
+## Policy groups
+
+| Group | Default | Purpose |
+| --- | --- | --- |
+| 🇨🇳 China | DIRECT | Return-to-China line |
+| 🌍 International | DIRECT | International line |
+| 🏠 Domestic | DIRECT, 🇨🇳 China | Domestic domains (Loyalsoldier direct + China IPs) |
+| 🎬 Streaming | DIRECT, 🌍 International | International streaming |
+| 🤖 AI | DIRECT, 🌍 International | AI services |
+| 🐟 Fallback | DIRECT, 🌍 International | Everything else (`FINAL`) |
+
+Custom inline rule sets in `profile.conf`: 自定义回国 (Ximalaya, Douyin:
+`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`), 自定义直连, 自定义国际.
+
+## Rule sets
+
+Vendored third-party lists live in `rules/remote/`, are compiled by CI into
+`dist/*.list`, and are served from Pages. See `NOTICE.md` for sources and
+licenses.
+
+| File | Entries | Source | Policy |
+| --- | ---: | --- | --- |
+| `reject-drop.list` | 32 | Sukka | REJECT-DROP |
+| `reject-domainset.list` | 151,572 | Sukka | REJECT (DOMAIN-SET) |
+| `reject.list` | 378 | Sukka | REJECT |
+| `reject-no-drop.list` | 52 | Sukka | REJECT-NO-DROP |
+| `ai.list` | 61 | Sukka | 🤖 AI |
+| `stream.list` | 339 | Sukka | 🎬 Streaming |
+| `direct-domainset.list` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
+| `ip-reject.list` | 781 | Sukka | REJECT-DROP |
+| `ip-stream.list` | 20 | Sukka | 🎬 Streaming |
+| `ip-china.list` | 3,856 | Sukka | 🏠 Domestic |
+
+Upstream lists are mirrored copies, not live references: they do not update
+automatically. Refreshing them means replacing the files in `rules/remote/`
+and pushing `main`.
 
 ## Repository layout
 
 ```
-rules/remote/*              vendored third-party rule sets (Sukka / Loyalsoldier); see NOTICE.md and licenses
-profile.conf       profile (full rule URLs; importable directly, CI also builds dist/surge.conf)
-scripts/build.py            compiles rules -> dist/*.list, generates dist/surge.conf, index.html, SHA256SUMS, manifest.txt
-scripts/validate.py         validates the generated profile (sections, group references, FINAL, rule sets)
-.github/workflows/build.yml  on push to main: build + validate + publish to Pages
-dist/                       build output (committed; CI regenerates it)
+profile.conf            the profile (full rule URLs, importable directly)
+rules/remote/*          vendored third-party rule sets (Sukka / Loyalsoldier)
+scripts/build.py        compiles rules -> dist/*.list + dist/surge.conf + index
+scripts/validate.py     validates the generated profile
+.github/workflows/      on push to main: build + validate + publish to Pages
+dist/                   build output (committed; CI regenerates it)
 ```
 
-These are the only rule sources. The build produces exactly the 10 rule files referenced by the profile.
+## Updating
 
-## First deployment
+Edit `profile.conf` or `rules/remote/*`, push `main`, and CI rebuilds and
+republishes Pages. Surge re-downloads rule sets on their own update interval
+(default 24h); update the configuration in the app to apply immediately.
 
-1. Create a **Public** GitHub repo (GitHub Pages on a free account requires Public; the configuration is public).
-2. Push this repo to it.
-3. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-4. Settings → Secrets and variables → Actions → Variables → add `SITE_URL` = your Pages URL (e.g. `https://USER.github.io/REPO`, no trailing slash). Without it the build fails deliberately.
-5. Run **Build & Deploy** in Actions (or wait for the next push).
+Local build / validation:
 
-## Importing and updating
-
-- Import: Surge → Configuration → Import → From URL → paste `.../surge.conf`. It contains `#!MANAGED-CONFIG`, so it checks for updates about every 6 hours.
-- Update rules: edit `rules/remote/*`, push main, CI rebuilds and republishes. Surge re-downloads rule sets on their own update interval (default 24h); update the configuration or restart the app to apply immediately. To get updates faster, add `update-interval` (e.g. 3600) to the relevant RULE-SET lines.
-- There is no separate headerless artifact: the profile contains `#!MANAGED-CONFIG`. If you need a headerless version, delete the first line before importing.
-
-## Index page
-
-The Pages root `index.html` is generated by CI (`scripts/build.py`). It contains import links, the 10-rule table with sizes and SHA256 prefixes, and links to `NOTICE.md` and `SHA256SUMS`. Do not edit it by hand.
-
-## About vendored third-party rules
-
-`rules/remote/` contains mirror copies of Sukka's Ruleset and Loyalsoldier's direct domain set, compiled by CI and served from this site. The profile no longer points at `ruleset.skk.moe` or `raw.githubusercontent.com`. See `NOTICE.md` for sources and licenses. `reject-domainset.list` is about 3.3 MB (plain domains, used by DOMAIN-SET) and dominates the total size; remove its RULE-SET line or swap in a smaller list if you want a lighter profile.
-
-## Writing rules: notes
-
-- Domain lists (`rules/domains/*.txt`) compile to plain hostnames for `DOMAIN-SET`; pure domain names, no DNS resolution, usually paired with `extended-matching` (also matches TLS SNI / Host).
-- Rule lists (`rules/rules/*.conf`) are emitted verbatim for `RULE-SET` and may contain `IP-CIDR`, `USER-AGENT`, `PROCESS-NAME` (macOS), etc. **If a list contains IP rules, do not add `no-resolve`** — those rules would not apply to domain traffic.
-- A rule set must not contain `FINAL` (the build rejects it).
-- Domain list lines must not contain commas or equals signs; the build validates domain syntax and removes duplicates while preserving order.
-- Policy names must match `[Proxy Group]` entries in `profile.conf` exactly (including emoji and spaces); changing a policy name requires updating the template and rule lines.
-- IP rules must come after domain rules: they trigger DNS resolution. `FINAL` must be last, with `dns-failed` if you want DNS failures to fall through.
+```bash
+SITE_URL=https://blogkkc.github.io/surge-conf python3 scripts/build.py
+python3 scripts/validate.py dist/surge.conf
+```
 
 ## Security
 
-- The repo is public → do not put node passwords or subscription URLs in the configuration. Keep nodes in your own subscription service or private storage, or import them into Surge directly.
-- `dist/` is build output and is overwritten by CI. Locally preview with `SITE_URL=... python3 scripts/build.py`.
-
-## Local build / validation
-
-```bash
-SITE_URL=https://USER.github.io/REPO python3 scripts/build.py
-python3 scripts/validate.py dist/surge.conf
-```
+This repo is public: never commit node passwords, subscription URLs, or
+credentials. Keep nodes in Surge locally or in private storage.
