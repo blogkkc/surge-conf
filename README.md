@@ -36,7 +36,7 @@ licenses.
 | File | Entries | Source | Policy |
 | --- | ---: | --- | --- |
 | `reject-drop.list` | 32 | Sukka | REJECT-DROP |
-| `reject-domainset.list` | 151,572 | Sukka | REJECT (DOMAIN-SET) |
+| `reject-domainset.list` | 151,584 | Sukka | REJECT (DOMAIN-SET) |
 | `reject.list` | 378 | Sukka | REJECT |
 | `reject-no-drop.list` | 52 | Sukka | REJECT-NO-DROP |
 | `ai.list` | 61 | Sukka | 🤖 AI |
@@ -44,11 +44,12 @@ licenses.
 | `direct-domainset.list` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
 | `ip-reject.list` | 781 | Sukka | REJECT-DROP |
 | `ip-stream.list` | 20 | Sukka | 🎬 Streaming |
-| `ip-china.list` | 3,856 | Sukka | 🏠 Domestic |
+| `ip-china.list` | 3,854 | Sukka | 🏠 Domestic |
 
-Upstream lists are mirrored copies, not live references: they do not update
-automatically. Refreshing them means replacing the files in `rules/remote/`
-and pushing `main`.
+Upstream lists are mirrored copies, synced automatically once a day
+(18:00 UTC) by `.github/workflows/sync.yml`: it pulls Sukka + Loyalsoldier,
+builds and validates, and only commits if everything passes. Entry counts
+above drift as upstream changes.
 
 ## Repository layout
 
