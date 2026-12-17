@@ -22,11 +22,10 @@ MANIFEST = [
     ("remote/reject-no-drop.conf",   "reject-no-drop.list",      "rules"),
     ("remote/ai.conf",               "ai.list",                  "rules"),
     ("remote/stream.conf",           "stream.list",              "rules"),
-    ("remote/domestic.conf",         "domestic.list",            "rules"),
+    ("remote/direct-domainset.list", "direct-domainset.list",    "domainset-plain"),
     ("remote/ip-reject.conf",        "ip-reject.list",           "rules"),
     ("remote/ip-stream.conf",        "ip-stream.list",           "rules"),
     ("remote/ip-china.conf",         "ip-china.list",            "rules"),
-    ("remote/china-media.list",      "china-media.list",         "rules"),
 ]
 
 DOMAIN_RE = re.compile(
