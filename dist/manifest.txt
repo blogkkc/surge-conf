@@ -1,7 +1,7 @@
 # rules build manifest
 
 remote/reject-drop.conf	reject-drop.list	rules	5f5894aa51f88afc
-remote/reject-domainset.list	reject-domainset.list	domainset-plain	38e782f6cadfa49d
+remote/reject-domainset.list	reject-domainset.list	domainset-plain	0314f794cf154db2
 remote/reject.conf	reject.list	rules	4c99070cc12a1ffb
 remote/reject-no-drop.conf	reject-no-drop.list	rules	778ec8cb45a584be
 remote/ai.conf	ai.list	rules	10c78cf18a1e7d20
@@ -12,4 +12,4 @@ remote/ip-apple-services.conf	ip-apple-services.list	rules	5850c18d028f0816
 remote/direct-domainset.list	direct-domainset.list	domainset-plain	15c8debe09cbb01a
 remote/ip-reject.conf	ip-reject.list	rules	c16a006085f9dd00
 remote/ip-stream.conf	ip-stream.list	rules	add560ef849ad6f0
-remote/ip-china.conf	ip-china.list	rules	12a4cca3a29485d7
+remote/ip-china.conf	ip-china.list	rules	4f67f3b5533a87c7
