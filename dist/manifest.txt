@@ -13,3 +13,4 @@ remote/direct-domainset.list	direct-domainset.list	domainset-plain	ec59d9cebce4a
 remote/ip-reject.conf	ip-reject.list	rules	c16a006085f9dd00
 remote/ip-stream.conf	ip-stream.list	rules	add560ef849ad6f0
 remote/ip-china.conf	ip-china.list	rules	75f6928f9ef4ba23
+custom/malaysia.list	malaysia.list	rules	9f7188b1f136d04e
