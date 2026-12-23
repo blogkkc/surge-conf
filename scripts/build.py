@@ -29,6 +29,7 @@ MANIFEST = [
     ("remote/ip-reject.conf",        "ip-reject.list",           "rules"),
     ("remote/ip-stream.conf",        "ip-stream.list",           "rules"),
     ("remote/ip-china.conf",         "ip-china.list",            "rules"),
+    ("custom/malaysia.list",         "malaysia.list",            "rules"),
 ]
 
 DOMAIN_RE = re.compile(
