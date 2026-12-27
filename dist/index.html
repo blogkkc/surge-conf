@@ -34,6 +34,9 @@
 <li>After rule sets change, Surge re-downloads them on their update interval; update the configuration or restart the app if needed.</li>
 </ol>
 
+<h2>GeoIP database</h2>
+<p>Self-built MY + CN database (no US): <code>geoip/Country.mmdb</code>, rebuilt weekly. The profile points <code>geoip-maxmind-url</code> at it; Malaysia IPs go direct, China IPs follow the Domestic group, everything else falls through to Fallback.</p>
+
 <h2>Rule sets (13, all built by CI)</h2>
 <table>
 <thead><tr><th>Type</th><th>File</th><th>Source</th><th>Size</th><th>SHA256 (first 12)</th></tr></thead>

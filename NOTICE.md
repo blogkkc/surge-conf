@@ -15,7 +15,13 @@
 - `domainset-direct.conf`（release 分支 direct.txt），DOMAIN-SET 格式
   许可：GPL-3.0。
 
+## GeoIP 数据库（geoip/Country.mmdb，自建 MY + CN）
+- CN IPv4 数据：17mon/china_ip_list；CN IPv6 数据：gaoyifan/china-operator-ip
+- MY 数据：APNIC / ARIN / RIPE NCC / LACNIC 的 delegated 分配文件
+- 由 `geoip/build_geoip.py` 合并生成 GeoLite2-Country 格式，每周重建。
+  数据归各来源所有，使用请遵循其条款。
+
 ## 本仓库自建
-- `rules/domains/*` 与 `rules/rules/*` 之外的手动条目：由本仓库维护。
+- `rules/custom/*`（ai / stream / malaysia）：由本仓库维护。
 - `profile.conf` 的结构与注释：最初基于一份公开的 Surge 海外用户配置，
   现已删除订阅组并改为自建规则集；文字与结构的归属请以原作者/该配置的来源为准。

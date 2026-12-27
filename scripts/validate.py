@@ -96,6 +96,8 @@ def check(path):
                 ERRORS.append(f"{path}:{i}: rule has too few fields: {line[:60]}"); continue
             if f[2] not in groups and f[2] not in BUILTIN:
                 ERRORS.append(f"{path}:{i}: rule references a missing policy {f[2]!r}")
+            if f[0] == "GEOIP" and f[1] not in ("MY", "CN"):
+                ERRORS.append(f"{path}:{i}: GEOIP,{f[1]} cannot match: self-built database only contains MY + CN")
             if f[0] in ("RULE-SET", "DOMAIN-SET") and not f[1].startswith(("http://", "https://")):
                 name = f[1]
                 if f[0] == "RULE-SET":
@@ -111,6 +113,14 @@ def check(path):
 
     if final_line is None:
         ERRORS.append(f"{path}: missing FINAL rule")
+
+    # If the profile points at the self-built GeoIP database, the file
+    # must sit next to the profile (dist/geoip/ in CI, geoip/ at root),
+    # otherwise Pages would serve a profile whose database 404s.
+    if "geoip-maxmind-url" in text and "geoip/Country.mmdb" in text:
+        db = pathlib.Path(path).parent / "geoip" / "Country.mmdb"
+        if not db.exists():
+            ERRORS.append(f"{path}: geoip-maxmind-url references geoip/Country.mmdb but {db} is missing")
 
 if __name__ == "__main__":
     ok = True

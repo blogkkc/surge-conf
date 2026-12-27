@@ -13,3 +13,4 @@ remote/domainset-direct.conf	domainset-direct.conf	domainset-plain	a05b1ebf76207
 remote/reject-ip.conf	reject-ip.conf	rules	c16a006085f9dd00
 remote/china-ip.conf	china-ip.conf	rules	f97f0de31d0dcf84
 custom/malaysia.conf	malaysia.conf	rules	403e8e6c11782190
+geoip/Country.mmdb	geoip/Country.mmdb	geoip	64aed2d03cc1bae9

@@ -35,32 +35,47 @@ licenses.
 
 | File | Entries | Source | Policy |
 | --- | ---: | --- | --- |
-| `reject-drop.conf` | 32 | Sukka | REJECT-DROP |
-| `domainset-reject.conf` | 151,584 | Sukka | REJECT (DOMAIN-SET) |
-| `reject.conf` | 378 | Sukka | REJECT |
-| `reject-no-drop.conf` | 52 | Sukka | REJECT-NO-DROP |
+| `reject-drop.conf` | 31 | Sukka | REJECT-DROP |
+| `domainset-reject.conf` | 152,571 | Sukka | REJECT (DOMAIN-SET) |
+| `reject.conf` | 377 | Sukka | REJECT |
+| `reject-no-drop.conf` | 51 | Sukka | REJECT-NO-DROP |
 | `ai.conf` | 3 | Custom (Muse only) | 🤖 AI |
 | `stream.conf` | 13 | Custom (YouTube only) | 🎬 Streaming |
 | `apple-cdn.conf` | 159 | Sukka | DIRECT (DOMAIN-SET) |
 | `apple-services.conf` | 25 | Sukka | 🎯 Overseas |
 | `apple-services-ip.conf` | 10 | Sukka | 🎯 Overseas |
-| `domainset-direct.conf` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
-| `reject-ip.conf` | 781 | Sukka | REJECT-DROP |
-| `china-ip.conf` | 3,854 | Sukka | 🏠 Domestic |
+| `domainset-direct.conf` | 108,094 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
+| `reject-ip.conf` | 780 | Sukka | REJECT-DROP |
+| `china-ip.conf` | 3,865 | Sukka | 🏠 Domestic |
+| `malaysia.conf` | 19 | Custom (Malaysia + WhatsApp, GEOIP,MY) | DIRECT |
 
 Upstream lists are mirrored copies, synced automatically once a day
 (18:00 UTC) by `.github/workflows/sync.yml`: it pulls Sukka + Loyalsoldier,
 builds and validates, and only commits if everything passes. Entry counts
 above drift as upstream changes.
 
+## GeoIP database
+
+Self-built MY + CN database (no US), `geoip/Country.mmdb`
+(~222 KB, GeoLite2-Country format), published at
+`https://blogkkc.github.io/surge-conf/geoip/Country.mmdb` and wired in
+`profile.conf` via `geoip-maxmind-url`. Malaysia IPs go direct
+(`GEOIP,MY` in `malaysia.conf`), China IPs follow 🏠 Domestic
+(`GEOIP,CN`, covering IPv6 and gaps `china-ip.conf` misses), and every
+other country returns no result and falls through to 🐟 Fallback.
+Rebuilt every Sunday 00:00 UTC by `.github/workflows/geoip.yml`;
+see `geoip/README.md` for sources.
+
 ## Repository layout
 
 ```
 profile.conf            the profile (full rule URLs, importable directly)
 rules/remote/*          vendored third-party rule sets (Sukka / Loyalsoldier)
+geoip/                  self-built MY+CN GeoIP database + build script
 scripts/build.py        compiles rules -> dist/*.conf + dist/surge.conf + index
 scripts/validate.py     validates the generated profile
-.github/workflows/      on push to main: build + validate + publish to Pages
+.github/workflows/      build+validate+publish on push; daily upstream sync;
+                        weekly GeoIP rebuild (Sundays 00:00 UTC)
 dist/                   build output (committed; CI regenerates it)
 ```
 
