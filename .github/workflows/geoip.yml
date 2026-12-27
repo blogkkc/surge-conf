@@ -1,0 +1,41 @@
+name: geoip
+
+on:
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - geoip/build_geoip.py
+      - .github/workflows/geoip.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install mmdb_writer netaddr maxminddb
+      - run: python3 geoip/build_geoip.py
+      - name: Commit Country.mmdb if changed
+        run: |
+          if git diff --quiet -- geoip/Country.mmdb && git ls-files --error-unmatch geoip/Country.mmdb >/dev/null 2>&1; then
+            echo "Country.mmdb unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geoip/Country.mmdb
+          git commit -m "Update GEOIP Country.mmdb MY+CN"
+          git push
+      - name: Trigger Build & Deploy so Pages serves the new database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref main
