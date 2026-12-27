@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile the lists in rules/ into dist/*.list and generate dist/surge.conf from profile.conf.
+"""Compile the lists in rules/ into dist/*.conf and generate dist/surge.conf from profile.conf.
 
 Usage:
   SITE_URL=https://USER.github.io/REPO python3 scripts/build.py
@@ -16,20 +16,20 @@ TEMPLATE = ROOT / "profile.conf"
 #   domains: one domain per line (leading "." includes subdomains) -> used by DOMAIN-SET
 #   rules:   full rule lines (TYPE,VALUE[,POLICY])   -> used by RULE-SET
 MANIFEST = [
-    ("remote/reject-drop.conf",     "reject-drop.list",         "rules"),
-    ("remote/reject-domainset.list", "reject-domainset.list",   "domainset-plain"),
-    ("remote/reject.conf",           "reject.list",              "rules"),
-    ("remote/reject-no-drop.conf",   "reject-no-drop.list",      "rules"),
-    ("remote/ai.conf",               "ai.list",                  "rules"),
-    ("remote/stream.conf",           "stream.list",              "rules"),
-    ("remote/apple-cdn.list",        "apple-cdn.list",           "domainset-plain"),
-    ("remote/apple-services.conf",   "apple-services.list",      "rules"),
-    ("remote/ip-apple-services.conf","ip-apple-services.list",   "rules"),
-    ("remote/direct-domainset.list", "direct-domainset.list",    "domainset-plain"),
-    ("remote/ip-reject.conf",        "ip-reject.list",           "rules"),
-    ("remote/ip-stream.conf",        "ip-stream.list",           "rules"),
-    ("remote/ip-china.conf",         "ip-china.list",            "rules"),
-    ("custom/malaysia.list",         "malaysia.list",            "rules"),
+    ("remote/reject-drop.conf",     "reject-drop.conf",         "rules"),
+    ("remote/domainset-reject.conf", "domainset-reject.conf",   "domainset-plain"),
+    ("remote/reject.conf",           "reject.conf",              "rules"),
+    ("remote/reject-no-drop.conf",   "reject-no-drop.conf",      "rules"),
+    ("remote/ai.conf",               "ai.conf",                  "rules"),
+    ("remote/stream.conf",           "stream.conf",              "rules"),
+    ("remote/apple-cdn.conf",        "apple-cdn.conf",           "domainset-plain"),
+    ("remote/apple-services.conf",   "apple-services.conf",      "rules"),
+    ("remote/apple-services-ip.conf","apple-services-ip.conf",   "rules"),
+    ("remote/domainset-direct.conf", "domainset-direct.conf",    "domainset-plain"),
+    ("remote/reject-ip.conf",        "reject-ip.conf",           "rules"),
+    ("remote/stream-ip.conf",        "stream-ip.conf",           "rules"),
+    ("remote/china-ip.conf",         "china-ip.conf",            "rules"),
+    ("custom/malaysia.conf",         "malaysia.conf",            "rules"),
 ]
 
 DOMAIN_RE = re.compile(

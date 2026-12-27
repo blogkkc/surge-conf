@@ -13,14 +13,14 @@ SOURCES = {
     "reject.conf": SUKKA + "non_ip/reject.conf",
     "reject-drop.conf": SUKKA + "non_ip/reject-drop.conf",
     "reject-no-drop.conf": SUKKA + "non_ip/reject-no-drop.conf",
-    "reject-domainset.list": SUKKA + "domainset/reject.conf",
-    "ip-reject.conf": SUKKA + "ip/reject.conf",
-    "ip-stream.conf": SUKKA + "ip/stream.conf",
-    "ip-china.conf": SUKKA + "ip/china_ip.conf",
-    "direct-domainset.list": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt",
-    "apple-cdn.list": SUKKA + "domainset/apple_cdn.conf",
+    "domainset-reject.conf": SUKKA + "domainset/reject.conf",
+    "reject-ip.conf": SUKKA + "ip/reject.conf",
+    "stream-ip.conf": SUKKA + "ip/stream.conf",
+    "china-ip.conf": SUKKA + "ip/china_ip.conf",
+    "domainset-direct.conf": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt",
+    "apple-cdn.conf": SUKKA + "domainset/apple_cdn.conf",
     "apple-services.conf": SUKKA + "non_ip/apple_services.conf",
-    "ip-apple-services.conf": SUKKA + "ip/apple_services.conf",
+    "apple-services-ip.conf": SUKKA + "ip/apple_services.conf",
 }
 
 def main() -> int:
@@ -32,7 +32,7 @@ def main() -> int:
         if len(data) < 200 or (old.exists() and len(data) < old.stat().st_size // 2):
             print(f"ABORT {name}: suspicious size {len(data)}", file=sys.stderr); return 1
         data.decode("utf-8")
-        if name.endswith(".conf") and b"Sukka" not in data[:2000]:
+        if url.startswith(SUKKA) and b"Sukka" not in data[:2000]:
             print(f"ABORT {name}: missing Sukka header", file=sys.stderr); return 1
         staged[name] = data
         print(f"{name}: {len(data)} bytes")

@@ -28,7 +28,7 @@ If authentication is required, use a Personal Access Token in place of your pass
 - Both jobs in Actions are green: `build` (build + validate) and `deploy`.
 - Open `https://blogkkc.github.io/surge-conf/surge.conf`; the first line should be:
   `#!MANAGED-CONFIG https://blogkkc.github.io/surge-conf/surge.conf interval=21600 strict=true`
-- Open `.../reject-domainset.list`; it should be a plain domain list (not 404 and not an HTML error page).
+- Open `.../domainset-reject.conf`; it should be a plain domain list (not 404 and not an HTML error page).
 - Compare checksums: `shasum -a 256 surge.conf` against `dist/SHA256SUMS` (build.py also writes `manifest.txt`).
 
 ## 5. Import into Surge

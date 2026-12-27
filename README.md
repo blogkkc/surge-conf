@@ -30,24 +30,24 @@ Custom inline rule sets in `profile.conf`: CustomChina (Ximalaya, Douyin:
 ## Rule sets
 
 Vendored third-party lists live in `rules/remote/`, are compiled by CI into
-`dist/*.list`, and are served from Pages. See `NOTICE.md` for sources and
+`dist/*.conf`, and are served from Pages. See `NOTICE.md` for sources and
 licenses.
 
 | File | Entries | Source | Policy |
 | --- | ---: | --- | --- |
-| `reject-drop.list` | 32 | Sukka | REJECT-DROP |
-| `reject-domainset.list` | 151,584 | Sukka | REJECT (DOMAIN-SET) |
-| `reject.list` | 378 | Sukka | REJECT |
-| `reject-no-drop.list` | 52 | Sukka | REJECT-NO-DROP |
-| `ai.list` | 61 | Sukka | 🤖 AI |
-| `stream.list` | 339 | Sukka | 🎬 Streaming |
-| `apple-cdn.list` | 159 | Sukka | DIRECT (DOMAIN-SET) |
-| `apple-services.list` | 25 | Sukka | 🎯 Overseas |
-| `ip-apple-services.list` | 10 | Sukka | 🎯 Overseas |
-| `direct-domainset.list` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
-| `ip-reject.list` | 781 | Sukka | REJECT-DROP |
-| `ip-stream.list` | 20 | Sukka | 🎬 Streaming |
-| `ip-china.list` | 3,854 | Sukka | 🏠 Domestic |
+| `reject-drop.conf` | 32 | Sukka | REJECT-DROP |
+| `domainset-reject.conf` | 151,584 | Sukka | REJECT (DOMAIN-SET) |
+| `reject.conf` | 378 | Sukka | REJECT |
+| `reject-no-drop.conf` | 52 | Sukka | REJECT-NO-DROP |
+| `ai.conf` | 61 | Sukka | 🤖 AI |
+| `stream.conf` | 339 | Sukka | 🎬 Streaming |
+| `apple-cdn.conf` | 159 | Sukka | DIRECT (DOMAIN-SET) |
+| `apple-services.conf` | 25 | Sukka | 🎯 Overseas |
+| `apple-services-ip.conf` | 10 | Sukka | 🎯 Overseas |
+| `domainset-direct.conf` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
+| `reject-ip.conf` | 781 | Sukka | REJECT-DROP |
+| `stream-ip.conf` | 20 | Sukka | 🎬 Streaming |
+| `china-ip.conf` | 3,854 | Sukka | 🏠 Domestic |
 
 Upstream lists are mirrored copies, synced automatically once a day
 (18:00 UTC) by `.github/workflows/sync.yml`: it pulls Sukka + Loyalsoldier,
@@ -59,7 +59,7 @@ above drift as upstream changes.
 ```
 profile.conf            the profile (full rule URLs, importable directly)
 rules/remote/*          vendored third-party rule sets (Sukka / Loyalsoldier)
-scripts/build.py        compiles rules -> dist/*.list + dist/surge.conf + index
+scripts/build.py        compiles rules -> dist/*.conf + dist/surge.conf + index
 scripts/validate.py     validates the generated profile
 .github/workflows/      on push to main: build + validate + publish to Pages
 dist/                   build output (committed; CI regenerates it)
