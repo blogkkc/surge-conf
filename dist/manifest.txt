@@ -12,4 +12,4 @@ remote/apple-services-ip.conf	apple-services-ip.conf	rules	5850c18d028f0816
 remote/domainset-direct.conf	domainset-direct.conf	domainset-plain	a05b1ebf76207dfa
 remote/reject-ip.conf	reject-ip.conf	rules	c16a006085f9dd00
 remote/china-ip.conf	china-ip.conf	rules	f97f0de31d0dcf84
-custom/malaysia.conf	malaysia.conf	rules	9f7188b1f136d04e
+custom/malaysia.conf	malaysia.conf	rules	403e8e6c11782190
