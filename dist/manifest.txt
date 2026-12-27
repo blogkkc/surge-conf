@@ -4,13 +4,12 @@ remote/reject-drop.conf	reject-drop.conf	rules	5f5894aa51f88afc
 remote/domainset-reject.conf	domainset-reject.conf	domainset-plain	7deeedc2ad48df15
 remote/reject.conf	reject.conf	rules	4c99070cc12a1ffb
 remote/reject-no-drop.conf	reject-no-drop.conf	rules	778ec8cb45a584be
-remote/ai.conf	ai.conf	rules	dd862bb020802b8b
-remote/stream.conf	stream.conf	rules	514f497cdc643a63
+custom/ai.conf	ai.conf	rules	3b9d0786c84e8e78
+custom/stream.conf	stream.conf	rules	77bdde3d990404d3
 remote/apple-cdn.conf	apple-cdn.conf	domainset-plain	c1d8dc4ffb026447
 remote/apple-services.conf	apple-services.conf	rules	626abb70267eaa0c
 remote/apple-services-ip.conf	apple-services-ip.conf	rules	5850c18d028f0816
 remote/domainset-direct.conf	domainset-direct.conf	domainset-plain	a05b1ebf76207dfa
 remote/reject-ip.conf	reject-ip.conf	rules	c16a006085f9dd00
-remote/stream-ip.conf	stream-ip.conf	rules	add560ef849ad6f0
 remote/china-ip.conf	china-ip.conf	rules	f97f0de31d0dcf84
 custom/malaysia.conf	malaysia.conf	rules	9f7188b1f136d04e

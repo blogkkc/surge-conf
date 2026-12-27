@@ -8,14 +8,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REMOTE = ROOT / "rules" / "remote"
 SUKKA = "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/"
 SOURCES = {
-    "ai.conf": SUKKA + "non_ip/ai.conf",
-    "stream.conf": SUKKA + "non_ip/stream.conf",
     "reject.conf": SUKKA + "non_ip/reject.conf",
     "reject-drop.conf": SUKKA + "non_ip/reject-drop.conf",
     "reject-no-drop.conf": SUKKA + "non_ip/reject-no-drop.conf",
     "domainset-reject.conf": SUKKA + "domainset/reject.conf",
     "reject-ip.conf": SUKKA + "ip/reject.conf",
-    "stream-ip.conf": SUKKA + "ip/stream.conf",
     "china-ip.conf": SUKKA + "ip/china_ip.conf",
     "domainset-direct.conf": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt",
     "apple-cdn.conf": SUKKA + "domainset/apple_cdn.conf",

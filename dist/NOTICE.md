@@ -5,8 +5,7 @@
 
 ## Sukka's Ruleset (https://github.com/SukkaW/Surge, https://ruleset.skk.moe)
 - `reject.conf` / `reject-drop.conf` / `reject-no-drop.conf`
-  / `domainset-reject.conf` / `ai.conf` / `stream.conf` /
-  `reject-ip.conf` / `stream-ip.conf` / `apple-cdn.conf`
+  / `domainset-reject.conf` / `reject-ip.conf` / `apple-cdn.conf`
   / `apple-services.conf` / `apple-services-ip.conf`
   许可：AGPL-3.0（`china-ip.conf` 为 CC BY-SA 2.0）
 - 数据源与生成时间见各文件顶部注释（含 `$content-hash-v1$`）。

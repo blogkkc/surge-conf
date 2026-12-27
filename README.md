@@ -39,14 +39,13 @@ licenses.
 | `domainset-reject.conf` | 151,584 | Sukka | REJECT (DOMAIN-SET) |
 | `reject.conf` | 378 | Sukka | REJECT |
 | `reject-no-drop.conf` | 52 | Sukka | REJECT-NO-DROP |
-| `ai.conf` | 61 | Sukka | 🤖 AI |
-| `stream.conf` | 339 | Sukka | 🎬 Streaming |
+| `ai.conf` | 3 | Custom (Muse only) | 🤖 AI |
+| `stream.conf` | 13 | Custom (YouTube only) | 🎬 Streaming |
 | `apple-cdn.conf` | 159 | Sukka | DIRECT (DOMAIN-SET) |
 | `apple-services.conf` | 25 | Sukka | 🎯 Overseas |
 | `apple-services-ip.conf` | 10 | Sukka | 🎯 Overseas |
 | `domainset-direct.conf` | 108,652 | Loyalsoldier | 🏠 Domestic (DOMAIN-SET) |
 | `reject-ip.conf` | 781 | Sukka | REJECT-DROP |
-| `stream-ip.conf` | 20 | Sukka | 🎬 Streaming |
 | `china-ip.conf` | 3,854 | Sukka | 🏠 Domestic |
 
 Upstream lists are mirrored copies, synced automatically once a day
