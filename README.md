@@ -24,14 +24,20 @@ locally in Surge and point the groups at them.
 | 🤖 AI | DIRECT, 🎯 Overseas | AI services |
 | 🐟 Fallback | DIRECT, 🎯 Overseas | Everything else (`FINAL`) |
 
-Custom inline rule sets in `profile.conf`: CustomChina (Ximalaya, Douyin:
-`amemv.com`, `douyinvod.com`, `aweme.snssdk.com`), CustomDirect, CustomOverseas.
+Custom inline rule sets in `profile.conf`: CustomChina (5: Ximalaya
+`ximalaya.com`/`xmcdn.com`, Douyin `amemv.com`, `douyinvod.com`,
+`aweme.snssdk.com`), CustomDirect (2: `lan`, `home.arpa`),
+CustomOverseas (3: `login.microsoftonline.com`,
+`outlook.office365.com` for US school-email login, plus a placeholder).
 
 ## Rule sets
 
-Vendored third-party lists live in `rules/remote/`, are compiled by CI into
-`dist/*.conf`, and are served from Pages. See `NOTICE.md` for sources and
-licenses.
+13 `.conf` rule sets in total. Vendored third-party lists live in
+`rules/remote/` (Sukka / Loyalsoldier); hand-maintained custom sets
+live in `rules/custom/` (`ai.conf`, `stream.conf`, `malaysia.conf`)
+and are **not** touched by the upstream sync. Both are compiled by CI
+into `dist/*.conf` and served from Pages. See `NOTICE.md` for sources
+and licenses.
 
 | File | Entries | Source | Policy |
 | --- | ---: | --- | --- |
@@ -71,8 +77,10 @@ see `geoip/README.md` for sources.
 ```
 profile.conf            the profile (full rule URLs, importable directly)
 rules/remote/*          vendored third-party rule sets (Sukka / Loyalsoldier)
+rules/custom/*          hand-maintained sets (ai / stream / malaysia, not synced)
 geoip/                  self-built MY+CN GeoIP database + build script
 scripts/build.py        compiles rules -> dist/*.conf + dist/surge.conf + index
+scripts/sync_upstream.py daily Sukka + Loyalsoldier mirror (custom sets excluded)
 scripts/validate.py     validates the generated profile
 .github/workflows/      build+validate+publish on push; daily upstream sync;
                         weekly GeoIP rebuild (Sundays 00:00 UTC)
@@ -81,7 +89,9 @@ dist/                   build output (committed; CI regenerates it)
 
 ## Updating
 
-Edit `profile.conf` or `rules/remote/*`, push `main`, and CI rebuilds and
+Edit `profile.conf`, `rules/custom/*` (hand-maintained) or
+`rules/remote/*` (mirrored — prefer waiting for the daily sync), push
+`main`, and CI rebuilds and
 republishes Pages. Surge re-downloads rule sets on their own update interval
 (default 24h); update the configuration in the app to apply immediately.
 
