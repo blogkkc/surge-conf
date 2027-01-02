@@ -1,7 +1,7 @@
 # rules build manifest
 
 remote/reject-drop.conf	reject-drop.conf	rules	5f5894aa51f88afc
-remote/domainset-reject.conf	domainset-reject.conf	domainset-plain	c3266be9ee23b58d
+remote/domainset-reject.conf	domainset-reject.conf	domainset-plain	b2cb59ba99ae14d0
 remote/reject.conf	reject.conf	rules	4c99070cc12a1ffb
 remote/reject-no-drop.conf	reject-no-drop.conf	rules	778ec8cb45a584be
 custom/ai.conf	ai.conf	rules	3b9d0786c84e8e78
